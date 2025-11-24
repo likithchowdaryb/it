@@ -1,0 +1,152 @@
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JSON & Hashing Operations</title>
+<style>
+body {
+font-family: Arial, sans-serif; padding: 20px;
+}
+h2 {
+color: #333;
+}
+.container {
+margin-top: 20px;
+}
+textarea, input { width: 100%; padding: 10px; margin: 5px 0;
+border: 1px solid #ddd; border-radius: 5px;
+}
+button {
+ 
+padding: 10px 20px; margin: 5px 0;
+background-color: #4CAF50; color: white;
+border: none; border-radius: 5px; cursor: pointer;
+}
+button:hover {
+background-color: #45a049;
+}
+pre {
+background-color: #f9f9f9; padding: 10px;
+border: 1px solid #ddd; border-radius: 5px; white-space: pre-wrap; word-wrap: break-word;
+}
+</style>
+</head>
+<body>
+
+
+<h1>JSON & Hashing Operations</h1>
+
+
+<div class="container">
+<!-- Section a: Convert JSON Text to JavaScript Object -->
+<h2>1. Convert JSON Text to JavaScript Object</h2>
+<textarea id="jsonInput" placeholder="Enter JSON text here..."></textarea>
+ 
+<button onclick="convertJsonToObject()">Convert JSON to Object</button>
+<pre id="jsonObjectOutput"></pre>
+</div>
+
+
+<div class="container">
+<!-- Section b: Convert JSON results into Date -->
+<h2>2. Convert JSON Date String to JavaScript Date</h2>
+<input type="text" id="jsonDateInput" placeholder="Enter JSON Date string (e.g.,	. . '2024-11-22T10:00:00Z')">
+<button onclick="convertJsonToDate()">Convert to Date</button>
+<pre id="jsonDateOutput"></pre>
+</div>
+
+
+<div class="container">
+<!-- Section c: Convert From JSON to CSV and CSV to JSON -->
+<h2>3. Convert JSON to CSV and CSV to JSON</h2>
+<textarea id="jsonToCsvInput" placeholder="Enter JSON array here..."></textarea>
+<button onclick="convertJsonToCsv()">Convert JSON to CSV</button>
+<pre id="csvOutput"></pre>
+
+
+<textarea id="csvToJsonInput" placeholder="Enter CSV text here..."></textarea>
+<button onclick="convertCsvToJson()">Convert CSV to JSON</button>
+<pre id="jsonFromCsvOutput"></pre>
+</div>
+
+
+<div class="container">
+<!-- Section d: Create Hash from String -->
+<h2>4. Create Hash from String</h2>
+<input type="text" id="hashInput" placeholder="Enter string to hash">
+ 
+<button onclick="createHash()">Create Hash</button>
+<pre id="hashOutput"></pre>
+</div>
+
+
+<script>
+// Section a: Convert JSON Text to JavaScript Object function 
+convertJsonToObject() {
+const jsonText = document.getElementById('jsonInput').value; try {
+const jsonObject = JSON.parse(jsonText);
+document.getElementById('jsonObjectOutput').textContent	= JSON.stringify(jsonObject, null, 2);
+} catch (e) {
+document.getElementById('jsonObjectOutput').textContent = 'Invalid JSON!';
+}
+}
+
+
+// Section b: Convert JSON Date String to JavaScript Date function convertJsonToDate() {
+const dateStr = document.getElementById('jsonDateInput').value; try {
+const dateObj = new Date(dateStr); document.getElementById('jsonDateOutput').textContent = dateObj.toString();
+} catch (e) {
+document.getElementById('jsonDateOutput').textContent = 'Invalid date format!';
+}
+}
+
+
+// Section c1: Convert JSON to CSV
+ 
+function convertJsonToCsv() {
+const jsonText = document.getElementById('jsonToCsvInput').value; try {
+const jsonArray = JSON.parse(jsonText); const keys = Object.keys(jsonArray[0]); const csv = [
+keys.join(','),
+...jsonArray.map(row => keys.map(key => row[key]).join(','))
+].join('\n'); document.getElementById('csvOutput').textContent = csv;
+} catch (e) {
+document.getElementById('csvOutput').textContent = 'Invalid JSON format!';
+}
+}
+
+
+// Section c2: Convert CSV to JSON function convertCsvToJson() {
+const csvText = document.getElementById('csvToJsonInput').value; try {
+const rows = csvText.split('\n'); const headers = rows[0].split(',');
+const jsonArray = rows.slice(1).map(row => { const values = row.split(',');
+return headers.reduce((acc, header, index) => { acc[header] = values[index];
+return acc;
+}, {});
+});
+ 
+document.getElementById('jsonFromCsvOutput').textContent	= JSON.stringify(jsonArray, null, 2);
+} catch (e) {
+document.getElementById('jsonFromCsvOutput').textContent	=	'Invalid	CSV
+format!';
+}
+}
+
+
+// Section d: Create Hash from String using crypto.createHash function createHash() {
+const crypto = window.crypto || window.msCrypto; // For browser compatibility const hashInput =document.getElementById('hashInput').value;
+if (crypto) {
+const encoder = new TextEncoder(); const data = encoder.encode(hashInput);
+crypto.subtle.digest('SHA-256', data).then((hashBuffer) => { const hashArray = Array.from(new Uint8Array(hashBuffer));
+const	hashHex	=	hashArray.map(byte	=>	byte.toString(16).padStart(2,
+'0')).join('');
+document.getElementById('hashOutput').textContent = hashHex;
+}).catch(e => {
+document.getElementById('hashOutput').textContent = 'Error creating hash!';
+});
+} else {
+document.getElementById('hashOutput').textContent	=	'Crypto	API	not supported!';
+}
+}
+</script>
+</body>
+</html>
