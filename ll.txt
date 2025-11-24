@@ -147,6 +147,5 @@ document.getElementById('hashOutput').textContent = 'Error creating hash!';
 document.getElementById('hashOutput').textContent	=	'Crypto	API	not supported!';
 }
 }
-</script>
-</body>
+
 </html>
